@@ -1,0 +1,54 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Manipuler le DOM</title><link rel="stylesheet" href="style.css"><main><h1>Manipuler le DOM</h1><label>Exercice <select id="exercise-select"><option value="1">01 · renameHeading</option><option value="2">02 · showMessage</option><option value="3">03 · wireCheckButton</option><option value="4">04 · wireShippingCheck</option><option value="5">05 · appendProduct</option><option value="6">06 · renderList</option><option value="7">07 · showProductCount</option><option value="8">08 · Bonus · wireSearch</option><option value="9">09 · Bonus · wireEditableList</option>
+<option value="10">10 · Mettre le stock en évidence</option>
+<option value="11">11 · Ouvrir et fermer un panneau d’aide</option>
+<option value="12">12 · Réagir au choix d’un produit</option>
+<option value="13">13 · Traiter l’envoi d’un formulaire</option>
+<option value="14">14 · Parcourir une liste au clavier</option>
+<option value="15">15 · Déléguer la suppression de lignes</option>
+<option value="16">16 · Synchroniser des cases à cocher</option>
+<option value="17">17 · Créer des cartes à partir d’un modèle</option>
+<option value="18">18 · Mémoriser une préférence d’affichage</option>
+</select></label><p id="instructions"></p><button id="try-code">Essayer mon code</button><button id="run-test">Lancer le test</button><p id="status" role="status"></p><section id="workbench"></section><template id="default-fixture"><h2 id="heading">Le catalogue</h2><label>Montant <input id="amount" type="number" min="0"></label><button id="check">Vérifier</button><p id="message"></p><ul id="products"></ul><label>Rechercher <input id="search"></label></template>
+<template id="fixture-10">
+<ul id="stock-list"><li data-stock="0">Gomme · 0 en stock</li>
+<li data-stock="2">Carnet · 2 en stock</li><li data-stock="7">Stylo · 7 en stock</li></ul>
+</template>
+<template id="fixture-11">
+<button type="button" id="help-toggle" aria-controls="help-panel" aria-expanded="false">Afficher ou masquer l’aide</button>
+<p id="help-panel" hidden>Choisissez un produit dans la liste pour voir son prix.</p>
+</template>
+<template id="fixture-12">
+<label>Produit <select id="product-picker"><option value="">Choisir…</option>
+<option value="notebook" data-price="8">Carnet</option><option value="pen" data-price="2">Stylo</option>
+</select></label><p id="product-price" role="status"></p>
+</template>
+<template id="fixture-13">
+<form id="product-form"><label>Nom du produit <input name="name"></label>
+<button type="submit">Ajouter</button></form><p id="form-message" role="status"></p><ul id="products"></ul>
+</template>
+<template id="fixture-14">
+<ul id="product-navigation" aria-label="Produits"><li><button type="button">Carnet</button></li>
+<li><button type="button">Stylo</button></li><li><button type="button">Gomme</button></li></ul>
+</template>
+<template id="fixture-15">
+<ul id="products">
+<li>Carnet <button type="button" data-action="remove"><span>Supprimer</span></button></li>
+<li>Stylo <button type="button" data-action="remove"><span>Supprimer</span></button></li>
+</ul>
+</template>
+<template id="fixture-16">
+<label><input id="select-all" type="checkbox"> Tout sélectionner</label>
+<ul id="product-selection"><li><label><input type="checkbox"> Carnet</label></li>
+<li><label><input type="checkbox"> Stylo</label></li><li><label><input type="checkbox"> Gomme</label></li></ul>
+<p>Nombre sélectionné <output id="selected-count" aria-live="polite"></output></p>
+</template>
+<template id="fixture-17">
+<section id="product-cards" aria-label="Catalogue"></section>
+<template id="product-card"><article class="product-card"><h2 class="product-title"></h2>
+<p class="product-price"></p></article></template>
+</template>
+<template id="fixture-18">
+<button type="button" id="compact-toggle" aria-pressed="false">Affichage compact</button>
+<ul id="catalog-preview"><li>Carnet</li><li>Stylo</li><li>Gomme</li></ul>
+</template>
+<script type="module" src="./atelier.js"></script></main></html>
