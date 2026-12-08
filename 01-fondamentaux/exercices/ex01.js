@@ -1,6 +1,6 @@
 /**
  * Renvoyez le prix de la commande en multipliant le prix unitaire par la quantité.
- * Exemple : [12, 3] → 36.
+ * Exemple : calculateTotal(12, 3) renvoie 36.
  *
  * Pour vérifier votre réponse, lancez node --test tests/ex01.test.js dans le
  * terminal.

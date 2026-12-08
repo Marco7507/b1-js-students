@@ -1,6 +1,7 @@
 /**
  * Composez une étiquette avec le nom, un espace, un tiret, un espace et le prix suivi
- * de « € » avec une espace. Exemple : ["Carnet", 8] → "Carnet - 8 €".
+ * de « € » avec une espace. Exemple : formatPriceLabel("Carnet", 8) renvoie
+ * "Carnet - 8 €".
  *
  * Pour vérifier votre réponse, lancez node --test tests/ex03.test.js dans le
  * terminal.

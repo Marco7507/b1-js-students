@@ -1,8 +1,10 @@
 # Premiers programmes
 
-**Jour 1 · 9 h–12 h.** Ouvrez ce dossier dans l’éditeur. Dans son terminal, vérifiez que Node.js 22 ou plus récent est disponible avec `node -v`. Aucune installation de paquet à effectuer.
+**Jour 1 · matin.** Ouvrez ce dossier dans l’éditeur. Dans son terminal, vérifiez que Node.js 22 ou plus récent est disponible avec `node -v`. Aucune installation de paquet à effectuer.
 
 Ouvrez `exercices/ex01.js`, lisez la consigne, puis lancez `node --test tests/ex01.test.js`. Comparez le résultat attendu à celui obtenu. Modifiez la fonction, enregistrez et relancez. Remplacez 01 par le numéro suivant. Pour tout vérifier, lancez `node --test`. Les tests dans `tests/` échouent tant que les fonctions sont vides.
+
+**Ordre conseillé.** Après 01 à 06, faites 07, 08, 11, 16 et 17. L’exercice 17 prépare le filtre de l’évaluation. Passez ensuite aux approfondissements 09, 10 et 12 à 15, puis aux défis 18 à 20.
 
 | Exercice | Parcours | Travail demandé |
 | --- | --- | --- |
@@ -14,13 +16,13 @@ Ouvrez `exercices/ex01.js`, lisez la consigne, puis lancez `node --test tests/ex
 | 06 | Ensemble | **sumPrices**. Parcourez le tableau avec une boucle `for...of` pour calculer sa somme. Un tableau vide vaut zéro. |
 | 07 | Autonomie | **countPricesAtLeast**. Comptez les prix supérieurs ou égaux au minimum. |
 | 08 | Autonomie | **sumPricesBelow**. Additionnez uniquement les prix strictement inférieurs au seuil. |
-| 09 | Autonomie | **calculateTieredTotal**. Chaque article coûte 10 €. Appliquez une remise de 20 % à chaque ligne de 5 articles ou plus, puis renvoyez le total du panier. Une quantité nulle donne une ligne gratuite. |
-| 10 | Autonomie | **countOccurrences**. Construisez un objet qui associe chaque nom à son nombre d’occurrences. Respectez les majuscules. Pour un tableau vide, renvoyez un objet vide. |
+| 09 | Approfondissement | **calculateTieredTotal**. Chaque article coûte 10 €. Appliquez une remise de 20 % à chaque ligne de 5 articles ou plus, puis renvoyez le total du panier. Une quantité nulle donne une ligne gratuite. |
+| 10 | Approfondissement | **countOccurrences**. Construisez un objet qui associe chaque nom à son nombre d’occurrences. Respectez les majuscules. Pour un tableau vide, renvoyez un objet vide. |
 | 11 | Autonomie | **getPriceChanges**. Utilisez un `for` classique pour calculer les écarts entre deux prix voisins. |
-| 12 | Autonomie | **sendRestockAlerts**. Utilisez `forEach` pour appeler la fonction d’alerte pour chaque article à réapprovisionner. |
-| 13 | Autonomie | **calculateStockValue**. Utilisez `reduce` pour ramener tout le stock à sa valeur totale. |
-| 14 | Autonomie | **countSavingsWeeks**. Utilisez `while` pour compter les semaines jusqu’à atteindre un objectif d’épargne. |
-| 15 | Autonomie | **listLowStockNames**. Utilisez `for...in` pour repérer les noms des articles à réapprovisionner. |
+| 12 | Approfondissement | **sendRestockAlerts**. Utilisez `forEach` pour appeler la fonction d’alerte pour chaque article à réapprovisionner. |
+| 13 | Approfondissement | **calculateStockValue**. Utilisez `reduce` pour ramener tout le stock à sa valeur totale. |
+| 14 | Approfondissement | **countSavingsWeeks**. Utilisez `while` pour compter les semaines jusqu’à atteindre un objectif d’épargne. |
+| 15 | Approfondissement | **listLowStockNames**. Utilisez `for...in` pour repérer les noms des articles à réapprovisionner. |
 | 16 | Autonomie | **listProductNames**. Utilisez `map` pour transformer un catalogue en liste de titres. |
 | 17 | Autonomie | **selectAffordableProducts**. Utilisez `filter` pour sélectionner les produits qui respectent un plafond de prix. |
 | 18 | Défi bonus | [Le cadre creux](exercices/ex18.js). Repérez les bords d’un rectangle avec deux boucles imbriquées. |
@@ -31,7 +33,7 @@ Ouvrez `exercices/ex01.js`, lisez la consigne, puis lancez `node --test tests/ex
 
 Lisez la consigne de chaque exercice avant de coder. Le test vérifie ce que fait la fonction. Relisez aussi votre code pour vérifier que vous avez utilisé la boucle ou la méthode demandée.
 
-- `for...of` pour lire les valeurs d’un tableau.
+- `for...of` pour lire les valeurs d’un tableau. Pour construire un nouveau tableau, partez de `[]` et ajoutez chaque valeur retenue avec `push()`.
 - `for` pour accéder aux valeurs par leur indice, par exemple pour comparer deux positions voisines.
 - `forEach` pour effectuer une action sur chaque élément.
 - `reduce` pour regrouper toutes les valeurs en un seul résultat.

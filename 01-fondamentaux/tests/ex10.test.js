@@ -5,5 +5,5 @@ import { countOccurrences as exercise } from "../exercices/ex10.js";
 test("countOccurrences", () => {
   assert.deepEqual(exercise(["Sac","Stylo","Sac","sac"]), {Sac:2,Stylo:1,sac:1});
   assert.deepEqual(exercise([]), {});
-  assert.deepEqual(exercise(["toString","toString"]), {toString:2});
+  assert.deepEqual(exercise(["Gomme","Gomme","Gomme"]), {Gomme:3});
 });

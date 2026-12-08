@@ -1,6 +1,6 @@
 /**
- * Additionnez uniquement les prix strictement inférieurs au seuil. Exemple : [[2, 5,
- * 3], 5] → 5.
+ * Additionnez uniquement les prix strictement inférieurs au seuil. Exemple :
+ * sumPricesBelow([2, 5, 3], 5) renvoie 5.
  *
  * Pour vérifier votre réponse, lancez node --test tests/ex08.test.js dans le
  * terminal.

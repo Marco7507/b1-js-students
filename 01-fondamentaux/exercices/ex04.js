@@ -1,5 +1,6 @@
 /**
- * Renvoyez 5 de frais sous 50 euros et 0 dès 50 euros. Exemple : [49] → 5.
+ * Renvoyez 5 de frais sous 50 euros et 0 dès 50 euros. Exemple :
+ * getShippingFee(49) renvoie 5.
  *
  * Pour vérifier votre réponse, lancez node --test tests/ex04.test.js dans le
  * terminal.

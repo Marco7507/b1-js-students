@@ -1,7 +1,8 @@
 /**
  * Construisez un objet qui associe chaque nom à son nombre
  * d’occurrences. Respectez les majuscules. Pour un tableau vide, renvoyez un
- * objet vide.
+ * objet vide. Exemple : countOccurrences(["Sac", "Stylo", "Sac"]) renvoie
+ * { Sac: 2, Stylo: 1 }.
  *
  * Lancez node --test tests/ex10.test.js.
  *

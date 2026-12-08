@@ -1,6 +1,6 @@
 /**
  * Soustrayez la remise fixe au montant. La remise est comprise entre zéro et le
- * montant. Exemple : [40, 5] → 35.
+ * montant. Exemple : applyFixedDiscount(40, 5) renvoie 35.
  *
  * Pour vérifier votre réponse, lancez node --test tests/ex02.test.js dans le
  * terminal.

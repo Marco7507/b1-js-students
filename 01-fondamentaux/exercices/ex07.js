@@ -1,5 +1,6 @@
 /**
- * Comptez les prix supérieurs ou égaux au minimum. Exemple : [[9, 12, 20], 12] → 2.
+ * Comptez les prix supérieurs ou égaux au minimum. Exemple :
+ * countPricesAtLeast([9, 12, 20], 12) renvoie 2.
  *
  * Pour vérifier votre réponse, lancez node --test tests/ex07.test.js dans le
  * terminal.

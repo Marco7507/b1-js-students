@@ -12,6 +12,7 @@
  * Documentation MDN
  * - Boucle for...in — https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/for...in
  * - Objets et accès à leurs propriétés — https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Working_with_objects
+ * - Ajouter une valeur au tableau avec push() — https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/push
  *
  * @param {Record<string, number>} stockByName
  * @param {number} threshold

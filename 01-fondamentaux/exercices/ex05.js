@@ -1,6 +1,6 @@
 /**
  * Le billet coûte 5 euros avant 12 ans, puis 9 euros. Renvoyez le prix. Exemple :
- * [11] → 5.
+ * getTicketPrice(11) renvoie 5.
  *
  * Pour vérifier votre réponse, lancez node --test tests/ex05.test.js dans le
  * terminal.
