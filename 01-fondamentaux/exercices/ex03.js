@@ -17,4 +17,5 @@
  * @param {number} price
  */
 export function formatPriceLabel(name, price) {
+    return `${name} - ${price} €`
 }

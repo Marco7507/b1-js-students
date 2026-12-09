@@ -17,4 +17,5 @@
  * @param {number} quantity
  */
 export function calculateTotal(price, quantity) {
+    return price * quantity
 }

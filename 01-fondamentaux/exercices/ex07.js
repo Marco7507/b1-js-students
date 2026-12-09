@@ -16,4 +16,13 @@
  * @param {number} minimum
  */
 export function countPricesAtLeast(prices, minimum) {
+    let count = 0
+    
+    for (const price of prices) {
+        if (price >= minimum) {
+            count++
+        }
+    }
+
+    return count
 }

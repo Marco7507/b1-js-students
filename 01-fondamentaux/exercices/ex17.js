@@ -15,4 +15,5 @@
  * @param {number} maxPrice
  */
 export function selectAffordableProducts(products, maxPrice) {
+    return products.filter((product) => product.price <= maxPrice)
 }

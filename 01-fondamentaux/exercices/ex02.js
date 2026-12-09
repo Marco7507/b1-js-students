@@ -16,4 +16,5 @@
  * @param {number} discount
  */
 export function applyFixedDiscount(amount, discount) {
+    return amount - discount
 }

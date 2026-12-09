@@ -14,5 +14,4 @@
  *
  * @param {number} amount
  */
-export function getShippingFee(amount) {
-}
+export const getShippingFee = (amount) => amount < 50 ? 5 : 0;

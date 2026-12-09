@@ -15,4 +15,15 @@
  * @param {number[]} quantities
  */
 export function calculateTieredTotal(quantities) {
+    let total = 0
+
+    for (const quantity of quantities) {
+        if (quantity >= 5) {
+            total += quantity * 10 * 0.8
+        } else {
+            total += quantity * 10
+        }
+    }
+    
+    return total
 }

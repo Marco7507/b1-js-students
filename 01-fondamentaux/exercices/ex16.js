@@ -14,4 +14,5 @@
  * @param {{title: string, price: number}[]} products
  */
 export function listProductNames(products) {
+    return products.map((product) => product.title)
 }

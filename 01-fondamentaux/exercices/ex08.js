@@ -16,4 +16,13 @@
  * @param {number} threshold
  */
 export function sumPricesBelow(prices, threshold) {
+    let sum = 0
+
+    for (const price of prices) {
+        if (price < threshold) {
+            sum += price
+        }
+    }
+
+    return sum
 }

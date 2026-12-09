@@ -15,4 +15,15 @@
  * @param {string[]} names
  */
 export function countOccurrences(names) {
+    const nameOccurrences = {}
+
+    for (const name of names) {
+        if (nameOccurrences[name]) {
+            nameOccurrences[name]++
+        } else {
+            nameOccurrences[name] = 1
+        }
+    }
+
+    return nameOccurrences
 }

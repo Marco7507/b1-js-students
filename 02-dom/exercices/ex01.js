@@ -13,4 +13,7 @@
  * @param {string} text
  */
 export function renameHeading(text) {
+    const heading = document.querySelector("#heading")
+
+    heading.textContent = text
 }

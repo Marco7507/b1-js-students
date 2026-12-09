@@ -15,4 +15,9 @@
  * @param {number} age
  */
 export function getTicketPrice(age) {
+    if (age < 12) {
+        return 5
+    }
+
+    return 9
 }

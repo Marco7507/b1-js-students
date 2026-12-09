@@ -17,4 +17,12 @@
  * @param {number[]} prices
  */
 export function getPriceChanges(prices) {
+    const changes = []
+
+    for (let i = 1; i < prices.length; i++) {
+        const change = prices[i] - prices[i - 1]
+        changes.push(change)
+    }
+
+    return changes
 }
