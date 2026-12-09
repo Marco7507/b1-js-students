@@ -1,9 +1,19 @@
 /**
  * Parcourir une liste au clavier
  *
- * Quand un bouton de #product-navigation a le focus, Flèche bas doit déplacer
- * le focus au bouton suivant et Flèche haut au précédent. Rebouclez du dernier
- * au premier et inversement. Empêchez le défilement pour ces deux touches.
+ * La liste #product-navigation contient trois boutons : Carnet, Stylo et Gomme.
+ * Écoutez l’événement keydown. Quand l’un de ces boutons a le focus :
+ * - Flèche bas (event.key vaut "ArrowDown") donne le focus au bouton suivant ;
+ *   depuis Gomme, le focus revient à Carnet ;
+ * - Flèche haut ("ArrowUp") donne le focus au bouton précédent ; depuis Carnet,
+ *   il passe à Gomme.
+ *
+ * Pour ces deux touches seulement, appelez event.preventDefault() pour que la
+ * page ne défile pas. Les autres touches, comme Entrée, gardent leur
+ * comportement normal.
+ *
+ * button.focus() donne le focus à un bouton. Pour essayer : cliquez sur
+ * « Essayer mon code », puis utilisez les flèches du clavier.
  *
  * Sélectionnez 14 dans la page puis cliquez sur « Lancer le test ».
  *

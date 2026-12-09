@@ -1,6 +1,12 @@
 /**
- * Affichez « Aucun produit » pour zéro, « 1 produit » pour un et « N produits » sinon
- * dans #message.
+ * La fonction reçoit un tableau de noms de produits. Écrivez dans #message
+ * combien il y en a :
+ * - « Aucun produit » si le tableau est vide ;
+ * - « 1 produit » s’il contient un seul nom ;
+ * - sinon le nombre, une espace et « produits », par exemple « 2 produits » ou
+ *   « 5 produits ».
+ *
+ * Le nombre d’éléments d’un tableau se lit avec names.length.
  *
  * Sélectionnez 07 dans la page puis cliquez sur « Lancer le test ».
  *

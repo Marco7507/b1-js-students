@@ -1,10 +1,20 @@
 /**
  * Mémoriser une préférence d’affichage
  *
- * Au clic sur #compact-toggle, basculez la classe compact sur #catalog-preview
- * et mettez à jour aria-pressed. Enregistrez « true » ou « false » dans
- * localStorage avec la clé dom-ex18-compact. Au démarrage, appliquez la valeur
- * enregistrée. Sans valeur, le mode compact est désactivé.
+ * La zone d’exercice contient un bouton #compact-toggle et une liste
+ * #catalog-preview. Le mode compact consiste à mettre la classe compact sur la
+ * liste. Le navigateur s’en souvient d’une visite à l’autre grâce à
+ * localStorage, sous la clé "dom-ex18-compact".
+ * - Au démarrage, c’est-à-dire dès l’appel de la fonction, lisez cette clé. Si
+ *   elle vaut "true", activez le mode compact. Sinon, y compris quand la clé
+ *   n’existe pas, laissez-le désactivé.
+ * - À chaque clic sur le bouton, inversez le mode, puis enregistrez "true" ou
+ *   "false" sous la même clé.
+ * - Dans tous les cas, l’attribut aria-pressed du bouton vaut "true" quand le
+ *   mode compact est actif et "false" sinon.
+ *
+ * Pour essayer : activez le mode compact, puis cliquez de nouveau sur « Essayer
+ * mon code ». La liste doit rester compacte.
  *
  * Sélectionnez 18 dans la page puis cliquez sur « Lancer le test ».
  *

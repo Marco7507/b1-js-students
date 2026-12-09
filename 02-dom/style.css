@@ -23,3 +23,6 @@ body{font:1.1rem/1.6 system-ui,sans-serif;color:#192a36;background:#eef3f2;margi
   margin-block: .15rem;
   padding: .15rem .5rem;
 }
+#instructions {
+  white-space: pre-line;
+}

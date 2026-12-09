@@ -1,6 +1,13 @@
 /**
- * Au clic, affichez « Livraison offerte » dès 50, « Frais : 5 € » sous 50 et
- * « Montant manquant » si le champ est vide.
+ * Même zone qu’à l’exercice 03 : un champ #amount, un bouton Vérifier (#check)
+ * et un paragraphe #message. Branchez un écouteur de clic sur le bouton.
+ *
+ * À chaque clic, lisez le montant et écrivez dans #message :
+ * - « Montant manquant » si le champ est vide ;
+ * - « Frais : 5 € » si le montant est inférieur à 50 ;
+ * - « Livraison offerte » si le montant vaut 50 ou plus.
+ *
+ * Exemple : 49 donne « Frais : 5 € » et 50 donne « Livraison offerte ».
  *
  * Sélectionnez 04 dans la page puis cliquez sur « Lancer le test ».
  *

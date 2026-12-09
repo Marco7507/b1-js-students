@@ -1,8 +1,17 @@
 /**
- * Bonus. Affichez chaque nom dans une ligne avec son propre bouton Supprimer.
- * Affichez le nombre de lignes dans #message dès le départ, par exemple « 3 ».
- * Au clic, retirez uniquement la ligne choisie et mettez le nombre à jour.
- * Deux lignes peuvent avoir le même nom.
+ * Bonus. La fonction reçoit un tableau de noms. Pour chaque nom, ajoutez à la
+ * liste #products une ligne li qui contient le nom, une espace, puis un bouton
+ * « Supprimer ».
+ *
+ * Un clic sur un bouton Supprimer retire sa propre ligne, et seulement elle.
+ * Deux lignes peuvent porter le même nom : retrouvez la ligne à retirer à
+ * partir du bouton cliqué, pas à partir du nom.
+ *
+ * Dans #message, affichez le nombre de lignes de la liste : dès l’appel de la
+ * fonction, puis après chaque suppression.
+ *
+ * Exemple avec ["Sac", "Carnet", "Sac"] : #message affiche « 3 ». Un clic sur
+ * le dernier bouton retire le second Sac et #message affiche « 2 ».
  *
  * Sélectionnez 09 puis cliquez sur « Lancer le test ».
  *

@@ -1,9 +1,16 @@
 /**
  * Ouvrir et fermer un panneau d’aide
  *
- * Au clic sur #help-toggle, ouvrez ou fermez le panneau #help-panel. Utilisez
- * son attribut hidden et mettez à jour aria-expanded sur le bouton. Le panneau
- * est fermé au départ.
+ * La zone d’exercice contient un bouton #help-toggle et un paragraphe d’aide
+ * #help-panel, caché au départ par son attribut hidden.
+ *
+ * Branchez un écouteur de clic sur le bouton. Chaque clic inverse l’état du
+ * panneau : caché, il devient visible ; visible, il est de nouveau caché.
+ * Utilisez la propriété panel.hidden, qui vaut true ou false.
+ *
+ * Mettez aussi à jour l’attribut aria-expanded du bouton : "true" quand le
+ * panneau est visible, "false" quand il est caché. Cet attribut annonce l’état
+ * du panneau aux lecteurs d’écran.
  *
  * Sélectionnez 11 dans la page puis cliquez sur « Lancer le test ».
  *

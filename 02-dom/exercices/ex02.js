@@ -1,5 +1,12 @@
 /**
- * Écrivez le message dans #message. Un nouvel appel remplace le précédent.
+ * La fonction reçoit un message. Affichez-le dans le paragraphe #message, sous
+ * le bouton Vérifier.
+ *
+ * Si la fonction est appelée une deuxième fois, le nouveau message remplace
+ * l’ancien : il ne s’ajoute pas à la suite.
+ *
+ * Exemple : après showMessage("Bonjour") puis showMessage("Prêt"), le
+ * paragraphe contient seulement « Prêt ».
  *
  * Sélectionnez 02 dans la page puis cliquez sur « Lancer le test ».
  *

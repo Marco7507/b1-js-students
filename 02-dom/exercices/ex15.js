@@ -1,10 +1,20 @@
 /**
  * Déléguer la suppression de lignes
  *
- * Ajoutez un seul écouteur de clic sur #products. Si le clic vient d’un bouton
- * data-action="remove" ou d’un élément à l’intérieur de ce bouton, retirez le
- * li correspondant. Les clics ailleurs ne changent rien. Les lignes ajoutées
- * plus tard doivent aussi fonctionner.
+ * La liste #products contient des lignes. Chaque ligne a un bouton Supprimer,
+ * marqué data-action="remove", qui contient un span avec le texte.
+ *
+ * Ajoutez un seul écouteur de clic, sur la liste elle-même et non sur chaque
+ * bouton. Au clic, event.target est l’élément cliqué : le bouton, ou le span à
+ * l’intérieur du bouton. event.target.closest('[data-action="remove"]') remonte
+ * jusqu’au bouton, ou renvoie null si le clic n’a pas eu lieu dans un bouton
+ * Supprimer.
+ * - Si le bouton est trouvé, retirez le li qui le contient.
+ * - Sinon, par exemple pour un clic sur le nom du produit, ne changez rien.
+ *
+ * Comme l’écouteur est posé sur la liste, il fonctionne aussi pour les lignes
+ * ajoutées après l’appel de la fonction. L’essai ajoute une ligne Gomme pour le
+ * vérifier.
  *
  * Sélectionnez 15 dans la page puis cliquez sur « Lancer le test ».
  *

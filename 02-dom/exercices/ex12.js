@@ -1,9 +1,22 @@
 /**
  * Réagir au choix d’un produit
  *
- * Écoutez les changements sur #product-picker. Affichez « Prix : 8 € » dans
- * #product-price si l’option choisie porte data-price="8". Affichez «
- * Choisissez un produit. » au départ et chaque fois que la sélection est vide.
+ * La zone d’exercice contient une liste déroulante #product-picker et un
+ * paragraphe #product-price. Chaque option de produit porte son prix dans
+ * l’attribut data-price, par exemple <option value="notebook"
+ * data-price="8">Carnet</option>. La première option, « Choisir… », a une
+ * valeur vide.
+ *
+ * Dès l’appel de la fonction, affichez « Choisissez un produit. » dans
+ * #product-price. Ensuite, à chaque changement de sélection (événement
+ * change) :
+ * - si un produit est choisi, affichez « Prix : », son prix, une espace et
+ *   « € », par exemple « Prix : 8 € » pour Carnet ;
+ * - si la valeur de la liste est vide, affichez de nouveau « Choisissez un
+ *   produit. ».
+ *
+ * L’option choisie est picker.selectedOptions[0] et son prix se lit avec
+ * option.dataset.price.
  *
  * Sélectionnez 12 dans la page puis cliquez sur « Lancer le test ».
  *

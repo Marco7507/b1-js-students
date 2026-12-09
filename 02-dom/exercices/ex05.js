@@ -1,5 +1,10 @@
 /**
- * Créez un li contenant le nom et ajoutez-le à la fin de #products.
+ * La fonction reçoit le nom d’un produit. Créez un élément li dont le texte est
+ * ce nom, puis ajoutez-le à la fin de la liste #products. Les lignes déjà
+ * présentes restent en place.
+ *
+ * Exemple : après appendProduct("Carnet") puis appendProduct("Stylo"), la liste
+ * affiche Carnet puis Stylo.
  *
  * Sélectionnez 05 dans la page puis cliquez sur « Lancer le test ».
  *

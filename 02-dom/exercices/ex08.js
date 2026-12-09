@@ -1,8 +1,16 @@
 /**
- * Bonus. Affichez la liste des noms dans #products. À chaque saisie dans
- * #search, affichez uniquement les noms qui contiennent la saisie, sans
- * tenir compte des majuscules ni des espaces autour de la saisie.
- * Une recherche vide rétablit la liste entière.
+ * Bonus. La fonction reçoit un tableau de noms. Affichez d’abord tous les noms
+ * dans la liste #products, un li par nom.
+ *
+ * Ensuite, à chaque frappe dans le champ Rechercher (#search, événement input),
+ * réaffichez la liste avec seulement les noms qui contiennent le texte saisi.
+ * - La recherche ignore les majuscules : « STY » et « sty » trouvent « Stylo ».
+ * - Elle ignore les espaces au début et à la fin de la saisie : « sty » et « 
+ *   sty  » donnent le même résultat.
+ * - Un champ vide affiche de nouveau tous les noms.
+ *
+ * Exemple avec ["Stylo", "Sac", "Stylo rouge"] : la saisie « sty » garde Stylo
+ * et Stylo rouge.
  *
  * Sélectionnez 08 puis cliquez sur « Lancer le test ».
  *
@@ -13,6 +21,7 @@
  * - Écouter un événement avec addEventListener() — https://developer.mozilla.org/fr/docs/Web/API/EventTarget/addEventListener
  * - Rechercher dans du texte avec includes() — https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/String/includes
  * - Convertir en minuscules avec toLowerCase() — https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/String/toLowerCase
+ * - Retirer les espaces aux extrémités avec trim() — https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/String/trim
  *
  * @param {string[]} names
  */

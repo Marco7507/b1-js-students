@@ -1,6 +1,15 @@
 /**
- * Au clic sur #check, lisez #amount. Affichez « Saisissez un montant. » si vide
- * ou « Montant : 12 € » pour 12 dans #message.
+ * La zone d’exercice contient un champ Montant (#amount), un bouton Vérifier
+ * (#check) et un paragraphe #message. La fonction ne reçoit rien : elle branche
+ * un écouteur de clic sur le bouton.
+ *
+ * À chaque clic, lisez la valeur du champ et écrivez dans #message :
+ * - « Saisissez un montant. » si le champ est vide ;
+ * - sinon « Montant : », le nombre, une espace et « € ». Pour 12, le message
+ *   est « Montant : 12 € ».
+ *
+ * Pour essayer : cliquez sur « Essayer mon code », puis tapez un montant et
+ * cliquez sur Vérifier.
  *
  * Sélectionnez 03 dans la page puis cliquez sur « Lancer le test ».
  *

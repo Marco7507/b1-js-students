@@ -2,7 +2,7 @@
 
 Ouvrez le terminal dans ce dossier et lancez `node serveur.js` avec Node.js 22 ou plus récent. Ouvrez l’adresse affichée. Arrêtez le serveur avec Ctrl+C.
 
-Choisissez le numéro, ouvrez le fichier correspondant dans `exercices/`, modifiez la fonction et enregistrez. Cliquez ensuite sur « Essayer mon code » ou « Lancer le test » : la page se recharge et utilise la dernière version enregistrée de votre fichier. Chaque fichier de `tests/` vérifie l’exercice du même numéro.
+Choisissez le numéro, ouvrez le fichier correspondant dans `exercices/`, modifiez la fonction et enregistrez. Cliquez ensuite sur « Essayer mon code » ou « Lancer le test » : la page se recharge et utilise la dernière version enregistrée de votre fichier. Chaque fichier de `tests/` vérifie l’exercice du même numéro. La consigne complète, avec un exemple, se trouve en tête de chaque fichier d’exercice et s’affiche dans la page quand vous choisissez son numéro.
 
 Le HTML et le CSS sont fournis. Chaque essai recrée la zone sous les boutons. Pour les exercices qui réagissent à un clic, à une saisie ou au clavier, cliquez sur « Essayer mon code », puis interagissez avec cette zone.
 
@@ -10,24 +10,24 @@ La page est dans `index.html`, son style dans `style.css`. Le fichier `atelier.j
 
 | Exercice | Travail demandé |
 | --- | --- |
-| 01 | **renameHeading**. Remplacez le texte de #heading par le texte reçu. |
-| 02 | **showMessage**. Écrivez le message dans #message. Un nouvel appel remplace le précédent. |
-| 03 | **wireCheckButton**. Au clic sur #check, lisez #amount. Affichez « Saisissez un montant. » si vide ou « Montant : 12 € » pour 12 dans #message. |
-| 04 | **wireShippingCheck**. Au clic, affichez « Livraison offerte » dès 50, « Frais : 5 € » sous 50 et « Montant manquant » si le champ est vide. |
-| 05 | **appendProduct**. Créez un li contenant le nom et ajoutez-le à la fin de #products. |
-| 06 | **renderList**. Remplacez la liste par un li par nom, dans le même ordre. Videz-la pour un tableau vide. |
-| 07 | **showProductCount**. Affichez « Aucun produit » pour zéro, « 1 produit » pour un et « N produits » sinon dans #message. |
-| 08 | **wireSearch**. Affichez la liste des noms dans #products. À chaque saisie dans #search, affichez uniquement les noms qui contiennent la saisie, sans tenir compte des majuscules. Ignorez aussi les espaces autour de la saisie. Une recherche vide rétablit la liste entière. |
-| 09 | **wireEditableList**. Affichez chaque nom dans une ligne avec son propre bouton Supprimer. Affichez le nombre de lignes dans #message dès le départ, par exemple « 3 ». Au clic, retirez uniquement la ligne choisie et mettez le nombre à jour. Deux lignes peuvent avoir le même nom. |
-| [10](exercices/ex10.js) | **Mettre le stock en évidence**. Ajoutez la classe in-stock aux produits dont le stock est supérieur ou égal au minimum. Les quantités sont dans data-stock. Retirez la classe des autres produits, y compris si elle était présente lors d’un appel précédent. |
-| [11](exercices/ex11.js) | **Ouvrir et fermer un panneau d’aide**. Au clic sur #help-toggle, ouvrez ou fermez le panneau #help-panel. Utilisez son attribut hidden et mettez à jour aria-expanded sur le bouton. Le panneau est fermé au départ. |
-| [12](exercices/ex12.js) | **Réagir au choix d’un produit**. Écoutez les changements sur #product-picker. Affichez « Prix : 8 € » dans #product-price si l’option choisie porte data-price="8". Affichez « Choisissez un produit. » au départ et chaque fois que la sélection est vide. |
-| [13](exercices/ex13.js) | **Traiter l’envoi d’un formulaire**. Interceptez l’événement submit de #product-form et empêchez le rechargement. Lisez le champ name avec FormData et retirez les espaces autour du texte. Si le nom est vide, affichez « Saisissez un nom. » dans #form-message. Sinon, ajoutez un li à #products, affichez « Produit ajouté. » et réinitialisez le formulaire. |
-| [14](exercices/ex14.js) | **Parcourir une liste au clavier**. Quand un bouton de #product-navigation a le focus, Flèche bas doit déplacer le focus au bouton suivant et Flèche haut au précédent. Rebouclez du dernier au premier et inversement. Empêchez le défilement pour ces deux touches. |
-| [15](exercices/ex15.js) | **Déléguer la suppression de lignes**. Ajoutez un seul écouteur de clic sur #products. Si le clic vient d’un bouton data-action="remove" ou d’un élément à l’intérieur de ce bouton, retirez le li correspondant. Les clics ailleurs ne changent rien. Les lignes ajoutées plus tard doivent aussi fonctionner. |
-| [16](exercices/ex16.js) | **Synchroniser des cases à cocher**. Reliez #select-all aux cases de #product-selection. Cochez ou décochez toutes les cases quand la case générale change. Au départ et à chaque changement, affichez le nombre de cases cochées dans #selected-count. La case générale doit être cochée quand tout est sélectionné et indéterminée quand la sélection est partielle. |
-| [17](exercices/ex17.js) | **Créer des cartes à partir d’un modèle**. Pour chaque produit, clonez le contenu du modèle #product-card. Remplissez .product-title et .product-price avec le titre et le prix au format « 8 € ». Insérez les cartes dans #product-cards. Chaque appel remplace les anciennes cartes, dans l’ordre du tableau. |
-| [18](exercices/ex18.js) | **Mémoriser une préférence d’affichage**. Au clic sur #compact-toggle, basculez la classe compact sur #catalog-preview et mettez à jour aria-pressed. Enregistrez « true » ou « false » dans localStorage avec la clé dom-ex18-compact. Au démarrage, appliquez la valeur enregistrée. Sans valeur, le mode compact est désactivé. |
+| 01 | **renameHeading**. Remplacez le texte du titre #heading par le texte reçu. Exemple : renameHeading("Papeterie") affiche « Papeterie ». |
+| 02 | **showMessage**. Affichez le message reçu dans le paragraphe #message. Un deuxième appel remplace le premier message au lieu de s’ajouter. |
+| 03 | **wireCheckButton**. Au clic sur Vérifier (#check), lisez le champ #amount et écrivez dans #message « Saisissez un montant. » si le champ est vide, sinon « Montant : 12 € » pour 12. |
+| 04 | **wireShippingCheck**. Au clic sur Vérifier, écrivez dans #message « Montant manquant » si le champ est vide, « Frais : 5 € » sous 50 et « Livraison offerte » à partir de 50. |
+| 05 | **appendProduct**. Créez un li dont le texte est le nom reçu et ajoutez-le à la fin de la liste #products, sans retirer les lignes déjà présentes. |
+| 06 | **renderList**. Affichez les noms reçus dans #products, un li par nom, dans l’ordre. Videz d’abord la liste : elle ne doit montrer que les noms du dernier appel. |
+| 07 | **showProductCount**. Écrivez dans #message le nombre de produits du tableau : « Aucun produit », « 1 produit », ou le nombre suivi de « produits », par exemple « 2 produits ». |
+| 08 | **wireSearch**. Bonus. Affichez tous les noms dans #products. À chaque frappe dans #search, n’affichez que les noms qui contiennent la saisie, sans tenir compte des majuscules ni des espaces autour. Un champ vide réaffiche tout. |
+| 09 | **wireEditableList**. Bonus. Pour chaque nom, ajoutez à #products une ligne avec le nom et un bouton « Supprimer » qui retire sa propre ligne. #message affiche le nombre de lignes, au départ puis après chaque suppression. |
+| [10](exercices/ex10.js) | **Mettre le stock en évidence**. Pour chaque li de #stock-list, comparez sa quantité (attribut data-stock) au minimum reçu : ajoutez la classe in-stock si elle est supérieure ou égale, retirez-la sinon. |
+| [11](exercices/ex11.js) | **Ouvrir et fermer un panneau d’aide**. Chaque clic sur #help-toggle affiche ou cache #help-panel avec sa propriété hidden. L’attribut aria-expanded du bouton vaut "true" quand le panneau est visible, "false" sinon. |
+| [12](exercices/ex12.js) | **Réagir au choix d’un produit**. Affichez dans #product-price « Choisissez un produit. » au départ et quand la sélection est vide, sinon « Prix : 8 € » d’après l’attribut data-price de l’option choisie. |
+| [13](exercices/ex13.js) | **Traiter l’envoi d’un formulaire**. À l’envoi de #product-form, empêchez le rechargement et lisez le nom sans espaces autour. Vide : « Saisissez un nom. ». Sinon : ajoutez un li à #products, affichez « Produit ajouté. » et videz le formulaire. |
+| [14](exercices/ex14.js) | **Parcourir une liste au clavier**. Dans #product-navigation, Flèche bas donne le focus au bouton suivant et Flèche haut au précédent, en rebouclant aux extrémités. Empêchez le défilement pour ces deux touches seulement. |
+| [15](exercices/ex15.js) | **Déléguer la suppression de lignes**. Ajoutez un seul écouteur de clic sur #products. Si le clic a lieu dans un bouton data-action="remove", retirez la ligne de ce bouton. Les lignes ajoutées plus tard doivent aussi fonctionner. |
+| [16](exercices/ex16.js) | **Synchroniser des cases à cocher**. La case #select-all coche ou décoche les trois produits. Elle est cochée quand tout est coché et indéterminée quand une partie seulement l’est. #selected-count affiche le nombre de produits cochés. |
+| [17](exercices/ex17.js) | **Créer des cartes à partir d’un modèle**. Pour chaque produit, copiez le modèle #product-card, remplissez .product-title et .product-price (« 8 € ») et ajoutez la carte dans #product-cards. Chaque appel remplace les cartes précédentes. |
+| [18](exercices/ex18.js) | **Mémoriser une préférence d’affichage**. Le bouton #compact-toggle active ou désactive la classe compact sur #catalog-preview. Enregistrez l’état dans localStorage (clé dom-ex18-compact) et rétablissez-le au démarrage. aria-pressed suit l’état. |
 
 ## Observer la page
 

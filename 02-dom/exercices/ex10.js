@@ -1,9 +1,21 @@
 /**
  * Mettre le stock en évidence
  *
- * Ajoutez la classe in-stock aux produits dont le stock est supérieur ou égal
- * au minimum. Les quantités sont dans data-stock. Retirez la classe des autres
- * produits, y compris si elle était présente lors d’un appel précédent.
+ * La zone d’exercice affiche la liste #stock-list. Chaque li indique sa
+ * quantité en stock dans l’attribut data-stock, par exemple <li
+ * data-stock="2">.
+ *
+ * La fonction reçoit un minimum. Pour chaque li, comparez sa quantité au
+ * minimum :
+ * - si la quantité est supérieure ou égale au minimum, ajoutez la classe
+ *   in-stock ;
+ * - sinon, retirez la classe in-stock.
+ *
+ * La fonction peut être appelée plusieurs fois : une ligne marquée lors d’un
+ * appel précédent doit perdre la classe si elle n’atteint plus le minimum.
+ *
+ * Exemple : avec 2, Carnet (2) et Stylo (7) sont marqués. Avec 7, seul Stylo
+ * l’est. item.dataset.stock donne le texte "2" : convertissez-le avec Number().
  *
  * Sélectionnez 10 dans la page puis cliquez sur « Lancer le test ».
  *

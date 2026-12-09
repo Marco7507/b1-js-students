@@ -1,11 +1,18 @@
 /**
  * Traiter l’envoi d’un formulaire
  *
- * Interceptez l’événement submit de #product-form et empêchez le rechargement.
- * Lisez le champ name avec FormData et retirez les espaces autour du texte. Si
- * le nom est vide, affichez « Saisissez un nom. » dans #form-message. Sinon,
- * ajoutez un li à #products, affichez « Produit ajouté. » et réinitialisez le
- * formulaire.
+ * La zone d’exercice contient un formulaire #product-form avec un champ name et
+ * un bouton Ajouter, un paragraphe #form-message et une liste #products vide.
+ *
+ * Écoutez l’événement submit du formulaire et appelez event.preventDefault()
+ * pour que la page ne se recharge pas. À chaque envoi, lisez le champ name avec
+ * FormData, puis retirez les espaces au début et à la fin avec trim().
+ * - Si le nom est vide, affichez « Saisissez un nom. » dans #form-message et
+ *   n’ajoutez rien.
+ * - Sinon, ajoutez un li avec ce nom à la fin de #products, affichez « Produit
+ *   ajouté. » dans #form-message et videz le formulaire avec form.reset().
+ *
+ * Exemple : l’envoi de «   Carnet » ajoute la ligne « Carnet ».
  *
  * Sélectionnez 13 dans la page puis cliquez sur « Lancer le test ».
  *

@@ -1,11 +1,20 @@
 /**
  * Synchroniser des cases à cocher
  *
- * Reliez #select-all aux cases de #product-selection. Cochez ou décochez
- * toutes les cases quand la case générale change. Au départ et à chaque
- * changement, affichez le nombre de cases cochées dans #selected-count. La
- * case générale doit être cochée quand tout est sélectionné et indéterminée
- * quand la sélection est partielle.
+ * La zone d’exercice contient une case « Tout sélectionner » (#select-all),
+ * trois cases de produits dans #product-selection et un compteur
+ * #selected-count.
+ * - Quand la case « Tout sélectionner » change, cochez toutes les cases de
+ *   produits si elle est cochée, décochez-les sinon.
+ * - Quand une case de produit change, mettez à jour la case « Tout
+ *   sélectionner » : cochée si les trois produits sont cochés, indéterminée si
+ *   une partie seulement l’est, décochée si aucun ne l’est. L’état indéterminé,
+ *   ni coché ni décoché, s’obtient avec la propriété indeterminate à true.
+ * - Dès l’appel de la fonction, puis après chaque changement, écrivez dans
+ *   #selected-count le nombre de produits cochés, par exemple « 1 ».
+ *
+ * Écoutez l’événement change, déclenché à chaque fois qu’une case est cochée ou
+ * décochée.
  *
  * Sélectionnez 16 dans la page puis cliquez sur « Lancer le test ».
  *

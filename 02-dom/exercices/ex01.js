@@ -1,5 +1,9 @@
 /**
- * Remplacez le texte de #heading par le texte reçu.
+ * La fonction reçoit un texte. Remplacez le texte du titre de la zone
+ * d’exercice, l’élément d’identifiant heading (#heading), par ce texte.
+ *
+ * Exemple : au départ, le titre affiche « Le catalogue ». Après
+ * renameHeading("Papeterie"), il affiche « Papeterie ».
  *
  * Sélectionnez 01 dans la page puis cliquez sur « Lancer le test ».
  *
@@ -13,7 +17,4 @@
  * @param {string} text
  */
 export function renameHeading(text) {
-    const heading = document.querySelector("#heading")
-
-    heading.textContent = text
 }

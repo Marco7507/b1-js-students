@@ -1,6 +1,16 @@
 /**
- * Remplacez la liste par un li par nom, dans le même ordre. Videz-la pour un tableau
- * vide.
+ * La fonction reçoit un tableau de noms. Affichez ces noms dans la liste
+ * #products : un élément li par nom, dans l’ordre du tableau.
+ *
+ * La liste doit montrer uniquement les noms reçus. Elle peut contenir les
+ * lignes d’un appel précédent : videz-la d’abord, par exemple avec
+ * list.textContent = "", puis ajoutez les nouvelles lignes avec une boucle.
+ *
+ * Exemple : renderList(["A", "B"]) affiche A et B. Un nouvel appel
+ * renderList(["C"]) affiche seulement C. renderList([]) laisse la liste vide.
+ *
+ * Différence avec l’exercice 05 : ex05 ajoute une ligne à la liste, ex06
+ * remplace toute la liste.
  *
  * Sélectionnez 06 dans la page puis cliquez sur « Lancer le test ».
  *
