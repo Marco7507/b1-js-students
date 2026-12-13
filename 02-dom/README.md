@@ -2,7 +2,7 @@
 
 Ouvrez le terminal dans ce dossier et lancez `node serveur.js` avec Node.js 22 ou plus récent. Ouvrez l’adresse affichée. Arrêtez le serveur avec Ctrl+C.
 
-Choisissez le numéro, ouvrez le fichier correspondant dans `exercices/`, modifiez la fonction et enregistrez. Cliquez ensuite sur « Essayer mon code » ou « Lancer le test » : la page se recharge et utilise la dernière version enregistrée de votre fichier. Chaque fichier de `tests/` vérifie l’exercice du même numéro. La consigne complète, avec un exemple, se trouve en tête de chaque fichier d’exercice et s’affiche dans la page quand vous choisissez son numéro.
+Choisissez le numéro, ouvrez le fichier correspondant dans `exercices/`, modifiez la fonction et enregistrez. Cliquez ensuite sur « Essayer mon code » ou « Lancer le test » : la page relit la dernière version enregistrée de votre fichier, sans avoir besoin de la recharger. Chaque fichier de `tests/` vérifie l’exercice du même numéro. La consigne complète, avec un exemple, se trouve en tête de chaque fichier d’exercice et s’affiche dans la page quand vous choisissez son numéro.
 
 Le HTML et le CSS sont fournis. Chaque essai recrée la zone sous les boutons. Pour les exercices qui réagissent à un clic, à une saisie ou au clavier, cliquez sur « Essayer mon code », puis interagissez avec cette zone.
 

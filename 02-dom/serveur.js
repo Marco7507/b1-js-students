@@ -7,7 +7,8 @@ const directory = path.dirname(fileURLToPath(import.meta.url));
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json' };
 const server = http.createServer(async (req, res) => {
   try {
-    const route = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
+    // L’atelier préfixe les modules par /v123/ pour obtenir une version neuve : on retire ce préfixe.
+    const route = decodeURIComponent(new URL(req.url, 'http://localhost').pathname).replace(/^\/v\d+(?=\/)/, '');
     const file = path.resolve(directory, '.' + (route === '/' ? '/index.html' : route));
     if (!file.startsWith(directory + path.sep)) throw new Error('Chemin invalide');
     const contents = await readFile(file);

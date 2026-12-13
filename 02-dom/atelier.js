@@ -20,78 +20,78 @@ const instructions = [
 ];
 const demos = [
   async () => {
-    const { renameHeading : exercise } = await import("./exercices/ex01.js");
+    const { renameHeading : exercise } = await fresh("exercices/ex01.js");
     await exercise("Papeterie");
   },
   async () => {
-    const { showMessage : exercise } = await import("./exercices/ex02.js");
+    const { showMessage : exercise } = await fresh("exercices/ex02.js");
     await exercise("Ouverture du catalogue");
   },
   async () => {
-    const { wireCheckButton : exercise } = await import("./exercices/ex03.js");
+    const { wireCheckButton : exercise } = await fresh("exercices/ex03.js");
     await exercise();
   },
   async () => {
-    const { wireShippingCheck : exercise } = await import("./exercices/ex04.js");
+    const { wireShippingCheck : exercise } = await fresh("exercices/ex04.js");
     await exercise();
   },
   async () => {
-    const { appendProduct : exercise } = await import("./exercices/ex05.js");
+    const { appendProduct : exercise } = await fresh("exercices/ex05.js");
     await exercise("Carnet");
   },
   async () => {
-    const { renderList : exercise } = await import("./exercices/ex06.js");
+    const { renderList : exercise } = await fresh("exercices/ex06.js");
     await exercise(["Gomme","Stylo","Carnet"]);
   },
   async () => {
-    const { showProductCount : exercise } = await import("./exercices/ex07.js");
+    const { showProductCount : exercise } = await fresh("exercices/ex07.js");
     await exercise(["Carnet","Stylo"]);
   },
   async () => {
-    const { wireSearch : exercise } = await import("./exercices/ex08.js");
+    const { wireSearch : exercise } = await fresh("exercices/ex08.js");
     await exercise(["Stylo","Sac","Stylo rouge"]);
   },
   async () => {
-    const { wireEditableList : exercise } = await import("./exercices/ex09.js");
+    const { wireEditableList : exercise } = await fresh("exercices/ex09.js");
     await exercise(["Sac","Carnet","Sac"]);
   },
   async () => {
-    const { highlightAvailableProducts : exercise } = await import("./exercices/ex10.js");
+    const { highlightAvailableProducts : exercise } = await fresh("exercices/ex10.js");
     await exercise(2);
   },
   async () => {
-    const { wireHelpPanel : exercise } = await import("./exercices/ex11.js");
+    const { wireHelpPanel : exercise } = await fresh("exercices/ex11.js");
     await exercise();
   },
   async () => {
-    const { wireProductPicker : exercise } = await import("./exercices/ex12.js");
+    const { wireProductPicker : exercise } = await fresh("exercices/ex12.js");
     await exercise();
   },
   async () => {
-    const { wireProductForm : exercise } = await import("./exercices/ex13.js");
+    const { wireProductForm : exercise } = await fresh("exercices/ex13.js");
     await exercise();
   },
   async () => {
-    const { wireProductNavigation : exercise } = await import("./exercices/ex14.js");
+    const { wireProductNavigation : exercise } = await fresh("exercices/ex14.js");
     await exercise();
     document.querySelector("#product-navigation button").focus();
   },
   async () => {
-    const { wireDelegatedRemoval : exercise } = await import("./exercices/ex15.js");
+    const { wireDelegatedRemoval : exercise } = await fresh("exercices/ex15.js");
     await exercise();
     document.querySelector("#products").insertAdjacentHTML("beforeend",
       '<li>Gomme <button type="button" data-action="remove"><span>Supprimer</span></button></li>');
   },
   async () => {
-    const { wireBulkSelection : exercise } = await import("./exercices/ex16.js");
+    const { wireBulkSelection : exercise } = await fresh("exercices/ex16.js");
     await exercise();
   },
   async () => {
-    const { renderProductCards : exercise } = await import("./exercices/ex17.js");
+    const { renderProductCards : exercise } = await fresh("exercices/ex17.js");
     await exercise([{ title: 'Carnet', price: 8 }, { title: 'Stylo', price: 2 }]);
   },
   async () => {
-    const { wireCompactMode : exercise } = await import("./exercices/ex18.js");
+    const { wireCompactMode : exercise } = await fresh("exercices/ex18.js");
     await exercise();
   }
 ];
@@ -106,13 +106,19 @@ function resetExercise() {
   document.querySelector("#instructions").textContent = instructions[exerciseSelect.selectedIndex];
   status.textContent = "";
 }
+// Chaque essai importe les fichiers sous une adresse neuve, /v123/exercices/ex01.js par exemple.
+// Le navigateur relit donc la dernière version enregistrée sans recharger la page.
+// Le serveur ignore ce préfixe, et les imports relatifs des tests en héritent.
+let version = 0;
+const fresh = path => import("/v" + version + "/" + path);
 async function run(runTest) {
+  version = Date.now();
   resetExercise();
   exerciseSelect.disabled = test.disabled = tryButton.disabled = true;
   try {
     if (runTest) {
       const number = exerciseSelect.value.padStart(2, "0");
-      const module = await import("./tests/ex" + number + ".test.js");
+      const module = await fresh("tests/ex" + number + ".test.js");
       await module.verify();
       status.textContent = "Test réussi.";
     } else {
@@ -125,11 +131,6 @@ async function run(runTest) {
     exerciseSelect.disabled = test.disabled = tryButton.disabled = false;
   }
 }
-// Chaque essai recharge la page pour exécuter la dernière version enregistrée des fichiers.
-function reloadAndRun(runTest) {
-  const params = new URLSearchParams({ exercice: exerciseSelect.value, action: runTest ? "test" : "essai" });
-  location.search = params.toString();
-}
 function rememberExercise() {
   history.replaceState(null, "", "?exercice=" + exerciseSelect.value);
 }
@@ -137,15 +138,12 @@ exerciseSelect.onchange = () => {
   resetExercise();
   rememberExercise();
 };
-tryButton.onclick = () => reloadAndRun(false);
-test.onclick = () => reloadAndRun(true);
+tryButton.onclick = () => run(false);
+test.onclick = () => run(true);
 
-const params = new URLSearchParams(location.search);
-const requested = params.get("exercice");
+const requested = new URLSearchParams(location.search).get("exercice");
 if ([...exerciseSelect.options].some(option => option.value === requested)) {
   exerciseSelect.value = requested;
 }
-const action = params.get("action");
 rememberExercise();
 resetExercise();
-if (action === "test" || action === "essai") run(action === "test");
