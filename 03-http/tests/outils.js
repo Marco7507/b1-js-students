@@ -22,3 +22,39 @@ export const listTexts = () => Array.from(document.querySelectorAll("#products l
 export const setAmount = value => { document.querySelector("#amount").value = value; };
 export const clickCheck = () => document.querySelector("#check").click();
 export const catalog = [{title:"Carnet",price:8},{title:"Stylo",price:2}];
+
+// Remplace fetch le temps de run, et note chaque requête : adresse, méthode,
+// type du corps et corps relu en JSON. reply reçoit la requête notée.
+export async function recordFetch(reply, run) {
+  const calls = [];
+  const original = globalThis.fetch;
+  globalThis.fetch = async (url, options = {}) => {
+    const type = new Headers(options.headers).get("content-type");
+    let body = options.body ?? null;
+    if (typeof body === "string") {
+      try { body = JSON.parse(body); } catch { /* corps non JSON, gardé tel quel */ }
+    }
+    const call = { url: String(url), method: (options.method ?? "GET").toUpperCase(), type, body };
+    calls.push(call);
+    return reply(call);
+  };
+  try {
+    await run();
+  } finally {
+    globalThis.fetch = original;
+  }
+  return calls;
+}
+
+// Renvoie le message de l’erreur levée par run quand le serveur répond reply.
+export async function captureError(reply, run) {
+  let message = "aucune erreur levée";
+  await recordFetch(reply, async () => {
+    try {
+      await run();
+    } catch (error) {
+      message = error.message;
+    }
+  });
+  return message;
+}

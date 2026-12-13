@@ -1,5 +1,5 @@
 import { catalog } from "./tests/outils.js";
-const instructions = ["Avec fetch, demandez /products/ID à DummyJSON puis renvoyez le produit après lecture JSON.", "Demandez /products?limit=N à DummyJSON. Renvoyez le tableau contenu dans products.", "Remplacez les lignes de #products par les noms et prix au format Carnet — 8. Respectez l’ordre.", "Appelez la fonction load avec la limite 3, attendez son tableau puis transmettez-le à render. Ces deux fonctions sont fournies en paramètres.", "Demandez /products/search?q= avec le terme encodé par encodeURIComponent, puis renvoyez products.", "Si response.ok est faux, levez une erreur avec le message HTTP suivi d’une espace et du statut. Sinon renvoyez les données JSON.", "Chargez trois produits avec load puis transmettez-les à render. Si le chargement lève une erreur, interceptez-la avec try...catch et affichez « Chargement impossible » dans #message. Quand le chargement réussit, videz #message. L’essai simule un serveur indisponible.", "Lancez les deux requêtes produits en parallèle. Renvoyez un tableau dans l’ordre des identifiants fournis, même si la seconde réponse arrive en premier.", "Les pages commencent à 1. Demandez les produits avec limit et skip. Renvoyez un objet {products, nextPage}. nextPage vaut null si aucun produit ne reste à charger, sinon elle vaut le numéro suivant."];
+const instructions = ["Avec fetch, demandez /products/ID à DummyJSON puis renvoyez le produit après lecture JSON.", "Demandez /products?limit=N à DummyJSON. Renvoyez le tableau contenu dans products.", "Remplacez les lignes de #products par les noms et prix au format Carnet — 8. Respectez l’ordre.", "Appelez la fonction load avec la limite 3, attendez son tableau puis transmettez-le à render. Ces deux fonctions sont fournies en paramètres.", "Demandez /products/search?q= avec le terme encodé par encodeURIComponent, puis renvoyez products.", "Si response.ok est faux, levez une erreur avec le message HTTP suivi d’une espace et du statut. Sinon renvoyez les données JSON.", "Chargez trois produits avec load puis transmettez-les à render. Si le chargement lève une erreur, interceptez-la avec try...catch et affichez « Chargement impossible » dans #message. Quand le chargement réussit, videz #message. L’essai simule un serveur indisponible.", "Lancez les deux requêtes produits en parallèle. Renvoyez un tableau dans l’ordre des identifiants fournis, même si la seconde réponse arrive en premier.", "Les pages commencent à 1. Demandez les produits avec limit et skip. Renvoyez un objet {products, nextPage}. nextPage vaut null si aucun produit ne reste à charger, sinon elle vaut le numéro suivant.", "Créez un produit avec une requête POST vers /products/add. Envoyez le produit en JSON avec l’en-tête Content-Type: application/json, puis renvoyez le produit créé.", "Modifiez un produit avec une requête PATCH vers /products/ID. Envoyez seulement les propriétés à changer en JSON, puis renvoyez le produit modifié.", "Supprimez un produit avec une requête DELETE vers /products/ID, puis renvoyez la réponse : le produit avec isDeleted à true."];
 const demos = [
   async () => {
     const { loadProduct : exercise } = await fresh("exercices/ex01.js");
@@ -44,6 +44,18 @@ const demos = [
   async () => {
     const { loadPage : exercise } = await fresh("exercices/ex09.js");
     showData(await exercise(2, 3));
+  },
+  async () => {
+    const { createProduct : exercise } = await fresh("exercices/ex10.js");
+    showData(await exercise({ title: "Carnet", price: 8 }));
+  },
+  async () => {
+    const { updateProduct : exercise } = await fresh("exercices/ex11.js");
+    showData(await exercise(1, { price: 12 }));
+  },
+  async () => {
+    const { deleteProduct : exercise } = await fresh("exercices/ex12.js");
+    showData(await exercise(1));
   }
 ];
 const exerciseSelect = document.querySelector("#exercise-select");

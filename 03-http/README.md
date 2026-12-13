@@ -19,6 +19,9 @@ La page est dans `index.html`, son style dans `style.css`. Le fichier `atelier.j
 | 07 | Autonomie | **refreshProductsSafely**. Chargez trois produits avec load puis transmettez-les à render. Si le chargement lève une erreur, interceptez-la avec try...catch et affichez « Chargement impossible » dans #message. Quand le chargement réussit, videz #message. |
 | 08 | Bonus | **loadTwoProducts**. Lancez les deux requêtes produits en parallèle. Renvoyez un tableau dans l’ordre des identifiants fournis, même si la seconde réponse arrive en premier. |
 | 09 | Bonus | **loadPage**. Les pages commencent à 1. Demandez les produits avec limit et skip. Renvoyez un objet {products, nextPage}. nextPage vaut null si aucun produit ne reste à charger, sinon elle vaut le numéro suivant. |
+| 10 | Bonus | **createProduct**. Créez un produit avec une requête POST vers /products/add. Envoyez-le en JSON avec l’en-tête Content-Type: application/json, puis renvoyez le produit créé. |
+| 11 | Bonus | **updateProduct**. Modifiez un produit avec une requête PATCH vers /products/ID, en n’envoyant que les propriétés à changer. Renvoyez le produit modifié. |
+| 12 | Bonus | **deleteProduct**. Supprimez un produit avec une requête DELETE vers /products/ID. Renvoyez la réponse, qui contient isDeleted. |
 
 ## Du réseau à la liste
 
@@ -27,6 +30,7 @@ La page est dans `index.html`, son style dans `style.css`. Le fichier `atelier.j
 3. Dans ex04, les paramètres sont deux fonctions. Lors de l’essai dans la page, elles correspondent à vos exercices 02 et 03. Le test les remplace par des fonctions contrôlées pour vérifier votre travail sur ex04 indépendamment.
 4. Pour expliquer le résultat, suivez un produit depuis son champ `title` dans la réponse jusqu’au texte de sa ligne dans la page.
 5. Une requête peut échouer : serveur indisponible, statut d’erreur ou connexion coupée. Ex06 transforme un statut d’erreur en erreur JavaScript avec `throw`. Ex07 l’intercepte avec `try...catch` pour afficher un message au lieu de laisser la page vide.
+6. Les bonus 10 à 12 complètent le CRUD : ex01 et ex02 lisent avec GET, ex10 crée avec POST, ex11 modifie avec PATCH et ex12 supprime avec DELETE. Dans l’onglet Réseau, comparez la méthode et le corps de chaque requête. DummyJSON simule ces opérations : rien n’est réellement créé, modifié ni supprimé.
 
 ## Usage de l’IA
 
