@@ -18,4 +18,10 @@
  * @param {number} pageSize
  */
 export async function loadPage(page, pageSize) {
+  const offset = (page - 1) * pageSize;
+  const params = new URLSearchParams({ limit: String(pageSize), skip: String(offset) });
+  const response = await fetch("https://dummyjson.com/products?" + params);
+  const data = await response.json();
+  const nextPage = offset + data.products.length < data.total ? page + 1 : null;
+  return { products: data.products, nextPage };
 }

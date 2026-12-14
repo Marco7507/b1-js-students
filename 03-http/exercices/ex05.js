@@ -17,4 +17,7 @@
  * @param {string} term
  */
 export async function searchProducts(term) {
+  const response = await fetch("https://dummyjson.com/products/search?q=" + encodeURIComponent(term));
+  const data = await response.json();
+  return data.products;
 }

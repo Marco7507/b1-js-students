@@ -22,4 +22,13 @@
  * @param {{title?: string, price?: number}} changes
  */
 export async function updateProduct(id, changes) {
+  const response = await fetch("https://dummyjson.com/products/" + id, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(changes)
+  });
+  if (!response.ok) {
+    throw new Error("HTTP " + response.status);
+  }
+  return response.json();
 }

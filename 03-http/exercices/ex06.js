@@ -18,4 +18,6 @@
  * @param {Response} response
  */
 export async function readSuccessfulResponse(response) {
+  if (!response.ok) throw new Error("HTTP " + response.status);
+  return await response.json();
 }

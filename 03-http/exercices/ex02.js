@@ -18,7 +18,7 @@
 export async function loadProducts(limit) {
     const response = await fetch("https://dummyjson.com/products?limit=" + limit)
 
-    const products = await response.json()
+    const data = await response.json()
 
-    return products
+    return data.products
 }

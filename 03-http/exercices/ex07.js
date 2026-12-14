@@ -19,4 +19,12 @@
  * @param {function({title: string, price: number}[]): void} render
  */
 export async function refreshProductsSafely(load, render) {
+  const message = document.querySelector("#message");
+  try {
+    const products = await load(3);
+    message.textContent = "";
+    render(products);
+  } catch (error) {
+    message.textContent = "Chargement impossible";
+  }
 }

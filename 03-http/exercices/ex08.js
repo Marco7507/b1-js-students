@@ -18,4 +18,9 @@
  * @param {number} second
  */
 export async function loadTwoProducts(first, second) {
+  async function load(id) {
+    const response = await fetch("https://dummyjson.com/products/" + id);
+    return await response.json();
+  }
+  return await Promise.all([load(first), load(second)]);
 }

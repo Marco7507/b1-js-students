@@ -19,4 +19,11 @@
  * @param {number} id
  */
 export async function deleteProduct(id) {
+  const response = await fetch("https://dummyjson.com/products/" + id, {
+    method: "DELETE"
+  });
+  if (!response.ok) {
+    throw new Error("HTTP " + response.status);
+  }
+  return response.json();
 }
