@@ -16,4 +16,9 @@
  * @param {number} limit
  */
 export async function loadProducts(limit) {
+    const response = await fetch("https://dummyjson.com/products?limit=" + limit)
+
+    const products = await response.json()
+
+    return products
 }

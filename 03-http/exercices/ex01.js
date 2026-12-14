@@ -17,4 +17,16 @@
  * @param {number} id
  */
 export async function loadProduct(id) {
+    const response = await fetch("https://dummyjson.com/products/" + id)
+
+    console.log(response.status)
+    console.log(response.ok)
+
+    const product = await response.json()
+
+    console.log(product)
+
+    return product
 }
+
+loadProduct(1)

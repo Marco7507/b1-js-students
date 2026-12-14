@@ -18,4 +18,12 @@
  * @param {{title: string, price: number}[]} products
  */
 export function renderProducts(products) {
+    const productList = document.querySelector("#products")
+    productList.textContent = ""
+
+    for (const product of products) {
+        const item = document.createElement("li")
+        item.textContent = `${product.title} — ${product.price}`
+        productList.appendChild(item)
+    }
 }
