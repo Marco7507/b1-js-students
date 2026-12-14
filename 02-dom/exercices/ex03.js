@@ -23,4 +23,9 @@
  * - Lire et modifier le texte avec textContent — https://developer.mozilla.org/fr/docs/Web/API/Node/textContent
  */
 export function wireCheckButton() {
+  const field = document.querySelector("#amount");
+  document.querySelector("#check").addEventListener("click", () => {
+    const message = field.value === "" ? "Saisissez un montant." : "Montant : " + Number(field.value) + " €";
+    document.querySelector("#message").textContent = message;
+  });
 }

@@ -15,4 +15,7 @@
  * @param {{price: number, quantity: number}[]} items
  */
 export function calculateStockValue(items) {
+  return items.reduce((total, item) => {
+    return total + item.price * item.quantity;
+  }, 0);
 }

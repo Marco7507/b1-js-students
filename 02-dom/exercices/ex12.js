@@ -28,4 +28,12 @@
  * - Lire les attributs data-* avec dataset — https://developer.mozilla.org/fr/docs/Web/API/HTMLElement/dataset
  */
 export function wireProductPicker() {
+  const picker = document.querySelector("#product-picker");
+  const output = document.querySelector("#product-price");
+  function showPrice() {
+    const option = picker.selectedOptions[0];
+    output.textContent = picker.value ? "Prix : " + option.dataset.price + " €" : "Choisissez un produit.";
+  }
+  picker.addEventListener("change", showPrice);
+  showPrice();
 }

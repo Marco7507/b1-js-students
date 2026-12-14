@@ -28,4 +28,9 @@
  * @param {number} height
  */
 export function printPyramid(height) {
+  for (let row = 0; row < height; row++) {
+    const indentation = " ".repeat(height - row - 1);
+    const stars = "*".repeat(2 * row + 1);
+    console.log(indentation + stars);
+  }
 }

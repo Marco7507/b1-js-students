@@ -25,4 +25,21 @@
  * - Réinitialiser un formulaire avec reset() — https://developer.mozilla.org/fr/docs/Web/API/HTMLFormElement/reset
  */
 export function wireProductForm() {
+  const form = document.querySelector("#product-form");
+  const message = document.querySelector("#form-message");
+  const list = document.querySelector("#products");
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    const name = new FormData(form).get("name").trim();
+    if (!name) {
+      message.textContent = "Saisissez un nom.";
+      return;
+    }
+
+    const item = document.createElement("li");
+    item.textContent = name;
+    list.append(item);
+    message.textContent = "Produit ajouté.";
+    form.reset();
+  });
 }

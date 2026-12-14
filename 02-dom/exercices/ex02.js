@@ -20,4 +20,5 @@
  * @param {string} message
  */
 export function showMessage(message) {
+  document.querySelector("#message").textContent = message;
 }

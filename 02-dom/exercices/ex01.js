@@ -17,4 +17,5 @@
  * @param {string} text
  */
 export function renameHeading(text) {
+  document.querySelector("#heading").textContent = text;
 }

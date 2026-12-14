@@ -19,4 +19,7 @@
  * @param {string} name
  */
 export function appendProduct(name) {
+  const row = document.createElement("li");
+  row.textContent = name;
+  document.querySelector("#products").appendChild(row);
 }

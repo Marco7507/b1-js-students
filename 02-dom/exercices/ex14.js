@@ -25,4 +25,15 @@
  * - Annuler l’action par défaut avec preventDefault() — https://developer.mozilla.org/fr/docs/Web/API/Event/preventDefault
  */
 export function wireProductNavigation() {
+  const navigation = document.querySelector("#product-navigation");
+  const buttons = [...navigation.querySelectorAll("button")];
+  navigation.addEventListener("keydown", event => {
+    const index = buttons.indexOf(event.target);
+    if (index < 0 || !["ArrowDown", "ArrowUp"].includes(event.key)) return;
+
+    event.preventDefault();
+    const direction = event.key === "ArrowDown" ? 1 : -1;
+    const nextIndex = (index + direction + buttons.length) % buttons.length;
+    buttons[nextIndex].focus();
+  });
 }

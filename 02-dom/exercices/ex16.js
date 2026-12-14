@@ -26,4 +26,22 @@
  * - Événement change — https://developer.mozilla.org/fr/docs/Web/API/HTMLElement/change_event
  */
 export function wireBulkSelection() {
+  const master = document.querySelector("#select-all");
+  const list = document.querySelector("#product-selection");
+  const checkboxes = [...list.querySelectorAll('input[type="checkbox"]')];
+  const count = document.querySelector("#selected-count");
+  function updateSelection() {
+    const selected = checkboxes.filter(checkbox => checkbox.checked).length;
+    master.checked = selected === checkboxes.length;
+    master.indeterminate = selected > 0 && selected < checkboxes.length;
+    count.textContent = String(selected);
+  }
+  master.addEventListener("change", () => {
+    for (const checkbox of checkboxes) {
+      checkbox.checked = master.checked;
+    }
+    updateSelection();
+  });
+  list.addEventListener("change", updateSelection);
+  updateSelection();
 }

@@ -28,4 +28,13 @@
  * @param {{title: string, price: number}[]} products
  */
 export function renderProductCards(products) {
+  const container = document.querySelector("#product-cards");
+  const template = document.querySelector("#product-card");
+  container.replaceChildren();
+  for (const product of products) {
+    const card = template.content.cloneNode(true);
+    card.querySelector(".product-title").textContent = product.title;
+    card.querySelector(".product-price").textContent = product.price + " €";
+    container.append(card);
+  }
 }

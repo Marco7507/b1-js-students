@@ -26,4 +26,22 @@
  * @param {string[]} names
  */
 export function wireEditableList(names) {
+  const list = document.querySelector("#products");
+  const message = document.querySelector("#message");
+  list.replaceChildren();
+  function updateCount() {
+    message.textContent = String(list.children.length);
+  }
+  for (const name of names) {
+    const row = document.createElement("li");
+    const removeButton = document.createElement("button");
+    removeButton.textContent = "Supprimer";
+    removeButton.addEventListener("click", () => {
+      row.remove();
+      updateCount();
+    });
+    row.append(name + " ", removeButton);
+    list.append(row);
+  }
+  updateCount();
 }

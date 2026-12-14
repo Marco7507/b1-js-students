@@ -24,4 +24,13 @@
  * @param {number} weeklySavings
  */
 export function countSavingsWeeks(target, weeklySavings) {
+  const targetInCents = Math.round(target * 100);
+  const weeklySavingsInCents = Math.round(weeklySavings * 100);
+  let savedInCents = 0;
+  let weeks = 0;
+  while (savedInCents < targetInCents) {
+    savedInCents += weeklySavingsInCents;
+    weeks++;
+  }
+  return weeks;
 }

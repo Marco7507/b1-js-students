@@ -26,4 +26,11 @@
  * @param {string[]} names
  */
 export function renderList(names) {
+  const list = document.querySelector("#products");
+  list.textContent = "";
+  for (const name of names) {
+    const row = document.createElement("li");
+    row.textContent = name;
+    list.appendChild(row);
+  }
 }

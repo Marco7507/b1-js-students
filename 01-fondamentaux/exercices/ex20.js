@@ -28,4 +28,15 @@
  * @param {number} width
  */
 export function printZigzag(width) {
+  for (let row = 0; row < 3; row++) {
+    let line = "";
+
+    for (let column = 0; column < width; column++) {
+      const phase = column % 4;
+      const starRow = phase === 3 ? 1 : phase;
+      line += row === starRow ? "*" : ".";
+    }
+
+    console.log(line);
+  }
 }

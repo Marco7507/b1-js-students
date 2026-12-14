@@ -26,4 +26,19 @@
  * @param {string[]} names
  */
 export function wireSearch(names) {
+  const field = document.querySelector("#search");
+  const list = document.querySelector("#products");
+  function updateList() {
+    const term = field.value.trim().toLowerCase();
+    list.replaceChildren();
+    for (const name of names) {
+      if (name.toLowerCase().includes(term)) {
+        const row = document.createElement("li");
+        row.textContent = name;
+        list.append(row);
+      }
+    }
+  }
+  field.addEventListener("input", updateList);
+  updateList();
 }

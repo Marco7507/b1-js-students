@@ -26,4 +26,18 @@
  * - Modifier un attribut avec setAttribute() — https://developer.mozilla.org/fr/docs/Web/API/Element/setAttribute
  */
 export function wireCompactMode() {
+  const key = "dom-ex18-compact";
+  const button = document.querySelector("#compact-toggle");
+  const catalog = document.querySelector("#catalog-preview");
+  let compact = localStorage.getItem(key) === "true";
+  function updateDisplay() {
+    catalog.classList.toggle("compact", compact);
+    button.setAttribute("aria-pressed", String(compact));
+  }
+  button.addEventListener("click", () => {
+    compact = !compact;
+    localStorage.setItem(key, String(compact));
+    updateDisplay();
+  });
+  updateDisplay();
 }

@@ -18,4 +18,11 @@
  * @param {number} threshold
  */
 export function listLowStockNames(stockByName, threshold) {
+  const names = [];
+  for (const name in stockByName) {
+    if (stockByName[name] <= threshold) {
+      names.push(name);
+    }
+  }
+  return names;
 }

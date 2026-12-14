@@ -27,4 +27,15 @@
  * @param {number} height
  */
 export function printHollowFrame(width, height) {
+  for (let row = 0; row < height; row++) {
+    let line = "";
+
+    for (let column = 0; column < width; column++) {
+      const isBorder = row === 0 || row === height - 1
+        || column === 0 || column === width - 1;
+      line += isBorder ? "#" : ".";
+    }
+
+    console.log(line);
+  }
 }

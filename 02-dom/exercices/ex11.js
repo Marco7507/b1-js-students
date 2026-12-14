@@ -22,4 +22,10 @@
  * - Écouter un événement avec addEventListener() — https://developer.mozilla.org/fr/docs/Web/API/EventTarget/addEventListener
  */
 export function wireHelpPanel() {
+  const button = document.querySelector("#help-toggle");
+  const panel = document.querySelector("#help-panel");
+  button.addEventListener("click", () => {
+    panel.hidden = !panel.hidden;
+    button.setAttribute("aria-expanded", String(!panel.hidden));
+  });
 }

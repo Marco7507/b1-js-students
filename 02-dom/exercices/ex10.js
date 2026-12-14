@@ -29,4 +29,8 @@
  * @param {number} minimum
  */
 export function highlightAvailableProducts(minimum) {
+  for (const item of document.querySelectorAll("#stock-list [data-stock]")) {
+    const hasEnoughStock = Number(item.dataset.stock) >= minimum;
+    item.classList.toggle("in-stock", hasEnoughStock);
+  }
 }

@@ -21,4 +21,12 @@
  * - Lire et modifier le texte avec textContent — https://developer.mozilla.org/fr/docs/Web/API/Node/textContent
  */
 export function wireShippingCheck() {
+  const field = document.querySelector("#amount");
+  document.querySelector("#check").addEventListener("click", () => {
+    let message = "Montant manquant";
+    if (field.value !== "") {
+      message = Number(field.value) >= 50 ? "Livraison offerte" : "Frais : 5 €";
+    }
+    document.querySelector("#message").textContent = message;
+  });
 }

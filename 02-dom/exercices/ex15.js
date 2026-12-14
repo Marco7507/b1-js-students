@@ -27,4 +27,11 @@
  * - Supprimer un élément avec remove() — https://developer.mozilla.org/fr/docs/Web/API/Element/remove
  */
 export function wireDelegatedRemoval() {
+  const list = document.querySelector("#products");
+  list.addEventListener("click", event => {
+    const button = event.target.closest('button[data-action="remove"]');
+    if (button && list.contains(button)) {
+      button.closest("li").remove();
+    }
+  });
 }

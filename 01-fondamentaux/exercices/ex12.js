@@ -16,4 +16,9 @@
  * @param {(name: string) => void} notify
  */
 export function sendRestockAlerts(items, notify) {
+  items.forEach(item => {
+    if (item.quantity <= 2) {
+      notify(item.name);
+    }
+  });
 }

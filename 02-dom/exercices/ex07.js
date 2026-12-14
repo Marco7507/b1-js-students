@@ -21,4 +21,8 @@
  * @param {string[]} names
  */
 export function showProductCount(names) {
+  let message = names.length + " produits";
+  if (names.length === 0) message = "Aucun produit";
+  if (names.length === 1) message = "1 produit";
+  document.querySelector("#message").textContent = message;
 }
