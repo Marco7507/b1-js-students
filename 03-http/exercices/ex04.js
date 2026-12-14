@@ -17,6 +17,7 @@
  * @param {function({title: string, price: number}[]): void} render
  */
 export async function refreshProducts(load, render) {
-  const products = await load(3);
-  render(products);
+    const products = await load(3);
+    
+    render(products)
 }
